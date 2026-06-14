@@ -113,6 +113,28 @@
     .message.is-visible {
       display: block;
     }
+
+    .video-stage {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      background: #000;
+      z-index: 10;
+    }
+
+    .video-stage.is-visible {
+      display: flex;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
   </style>
 </head>
 <body>
@@ -140,13 +162,24 @@
     </section>
   </main>
 
+  <section class="video-stage" id="video-stage" aria-label="Video">
+    <video id="login-video" src="video.mp4" controls playsinline preload="auto"></video>
+  </section>
+
   <script>
     const form = document.querySelector("#login-form");
     const message = document.querySelector("#success-message");
+    const videoStage = document.querySelector("#video-stage");
+    const video = document.querySelector("#login-video");
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       message.classList.add("is-visible");
+      videoStage.classList.add("is-visible");
+      video.currentTime = 0;
+      video.play().catch(() => {
+        video.controls = true;
+      });
     });
   </script>
 </body>
